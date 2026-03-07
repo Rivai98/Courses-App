@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: AppColors.primaryColor),
       ),
-      initialRoute: AppRoutes.loginPage,
+      initialRoute: AppRoutes.homePage,
       onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }

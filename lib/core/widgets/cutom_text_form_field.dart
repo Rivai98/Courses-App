@@ -9,6 +9,7 @@ class CutomTextFormField extends StatefulWidget {
   final IconData prefixIcon;
   final bool isPassword;
   bool obsecureText;
+  Color? color;
   final String? Function(String?)? validator;
   CutomTextFormField({
     super.key,
@@ -19,6 +20,7 @@ class CutomTextFormField extends StatefulWidget {
     required this.isPassword,
     required this.obsecureText,
     required this.validator,
+    this.color,
   });
 
   @override
@@ -41,7 +43,8 @@ class _CutomTextFormFieldState extends State<CutomTextFormField> {
             validator: widget.validator,
             onTapOutside: (event) => FocusScope.of(context).unfocus(),
             decoration: InputDecoration(
-              fillColor: AppColors.primaryColor.withOpacity(0.1),
+              fillColor:
+                  widget.color ?? AppColors.primaryColor.withOpacity(0.1),
               filled: true,
 
               hintText: widget.hintText,
@@ -72,6 +75,8 @@ class _CutomTextFormFieldState extends State<CutomTextFormField> {
               ),
             ),
           ),
+
+         
         ],
       ),
     );

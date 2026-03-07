@@ -3,7 +3,8 @@ import 'package:e_learning_app/features/auth/data/repo/auth_repo.dart';
 import 'package:e_learning_app/features/auth/presentation/cubit/cubit/auth_cubit.dart';
 import 'package:e_learning_app/features/auth/presentation/views/login_page.dart';
 import 'package:e_learning_app/features/auth/presentation/views/signup_page.dart';
-import 'package:e_learning_app/features/home/presentation/home_page.dart';
+import 'package:e_learning_app/features/home/presentation/views/home_page.dart';
+import 'package:e_learning_app/features/layout_bottom_navigation_bar/presentation/views/layout_bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -28,7 +29,7 @@ class AppRouter {
         );
 
       case AppRoutes.homePage:
-        return MaterialPageRoute(builder: (_) => HomePage());
+        return MaterialPageRoute(builder: (_) => LayoutBottomNavigationBar());
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(body: Center(child: Text("No route"))),
