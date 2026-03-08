@@ -24,7 +24,7 @@ class CustomButton extends StatelessWidget {
           text,
           style: TextStyles.labelTextStyle(
             context,
-          ).copyWith(color: Colors.white),
+          ).copyWith(color: Colors.white,),
         ),
       ),
     );

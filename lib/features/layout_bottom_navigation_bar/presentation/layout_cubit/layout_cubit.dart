@@ -1,3 +1,5 @@
+import 'package:e_learning_app/features/home/data/repo/home_repo.dart';
+import 'package:e_learning_app/features/home/presentation/views/home_cubit/home_cubit.dart';
 import 'package:e_learning_app/features/home/presentation/views/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,7 +12,15 @@ class LayoutCubit extends Cubit<LayoutState> {
   int currentIndex = 0;
 
   List<Widget> widgets = [
-    HomePage(),
+    BlocProvider(
+      create: (context) {
+        final cubit = HomeCubit(HomeRepo());
+        cubit.getCourses();
+        cubit.getUserDetails();
+        return cubit;
+      },
+      child: HomePage(),
+    ),
     Center(child: Text("Course")),
     Center(child: Text("Profile")),
   ];

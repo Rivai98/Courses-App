@@ -1,7 +1,9 @@
 import 'package:e_learning_app/core/constants/app_colors.dart';
 import 'package:e_learning_app/core/theme/text_styles.dart';
 import 'package:e_learning_app/core/widgets/cutom_text_form_field.dart';
+import 'package:e_learning_app/features/home/presentation/views/home_cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HeaderHomeWidget extends StatelessWidget {
   const HeaderHomeWidget({super.key});
@@ -24,11 +26,26 @@ class HeaderHomeWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .start,
           children: [
-            Text(
-              "Hi, Omar",
-              style: TextStyles.labelTextStyle(
-                context,
-              ).copyWith(color: AppColors.secondaryColor),
+            BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                if (state is HomeError) {
+                  return Text(state.message);
+                }
+                if (state is UserNameLoaded) {
+                  return Text(
+                    "Hi ${state.user.name}",
+                    style: TextStyles.labelTextStyle(
+                      context,
+                    ).copyWith(color: AppColors.secondaryColor),
+                  );
+                }
+                return Text(
+                  "Hi, User",
+                  style: TextStyles.labelTextStyle(
+                    context,
+                  ).copyWith(color: AppColors.secondaryColor),
+                );
+              },
             ),
             Text(
               "Welcome to School App ",
@@ -49,6 +66,6 @@ class HeaderHomeWidget extends StatelessWidget {
           ],
         ),
       ),
-    );  
+    );
   }
 }
