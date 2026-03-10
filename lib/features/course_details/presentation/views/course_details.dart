@@ -2,7 +2,7 @@ import 'package:e_learning_app/core/constants/app_colors.dart';
 import 'package:e_learning_app/core/functions.dart';
 import 'package:e_learning_app/core/theme/text_styles.dart';
 import 'package:e_learning_app/core/widgets/custom_button.dart';
-import 'package:e_learning_app/features/course_details/data/repo/enrollment_repo.dart';
+
 import 'package:e_learning_app/features/course_details/presentation/cubit/enrollment_cubit.dart';
 import 'package:e_learning_app/features/home/data/models/course_model.dart';
 import 'package:flutter/material.dart';

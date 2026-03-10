@@ -1,4 +1,5 @@
 import 'package:e_learning_app/core/constants/app_colors.dart';
+import 'package:e_learning_app/core/routing/app_routes.dart';
 import 'package:e_learning_app/core/theme/text_styles.dart';
 
 import 'package:e_learning_app/features/subscribed_courses/data/repo/subscribed_courses_repo.dart';
@@ -108,6 +109,11 @@ class MyCourses extends StatelessWidget {
                                   child: ElevatedButton(
                                     onPressed: () {
                                       // TODO: Implement complete course action
+                                      Navigator.pushNamed(
+                                        context,
+                                        AppRoutes.coursesVideos,
+                                        arguments: course.id,
+                                      );
                                       ScaffoldMessenger.of(
                                         context,
                                       ).showSnackBar(
