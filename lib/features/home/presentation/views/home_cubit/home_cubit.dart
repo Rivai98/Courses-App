@@ -28,16 +28,5 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  Future<void> getUserDetails() async {
-    final res = await homeRepo.getUserDetails();
-
-    res.fold(
-      (error) {
-        emit(HomeError(message: error));
-      },
-      (user) {
-        emit(UserNameLoaded(user: user));
-      },
-    );
-  }
+  
 }

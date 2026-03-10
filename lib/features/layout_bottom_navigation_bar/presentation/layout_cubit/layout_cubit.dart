@@ -1,6 +1,7 @@
 import 'package:e_learning_app/features/home/data/repo/home_repo.dart';
 import 'package:e_learning_app/features/home/presentation/views/home_cubit/home_cubit.dart';
 import 'package:e_learning_app/features/home/presentation/views/home_page.dart';
+import 'package:e_learning_app/features/subscribed_courses/presentation/views/subscribed_courses.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,12 +17,12 @@ class LayoutCubit extends Cubit<LayoutState> {
       create: (context) {
         final cubit = HomeCubit(HomeRepo());
         cubit.getCourses();
-        cubit.getUserDetails();
+
         return cubit;
       },
       child: HomePage(),
     ),
-    Center(child: Text("Course")),
+    const MyCourses(),
     Center(child: Text("Profile")),
   ];
 

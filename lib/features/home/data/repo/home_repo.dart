@@ -16,26 +16,18 @@ class HomeRepo {
     }
   }
 
-  Future<Either<String, UserModel>> getUserDetails() async {
+  Future<Either<String, void>> getUserDetails() async {
     try {
-      final user = Supabase.instance.client.auth.currentUser;
+      final user =  Supabase.instance.client.auth.currentUser;
+
+    
 
       if (user == null) {
-        return left('No logged in user');
-      }
-      final res = await Supabase.instance.client
-          .from('users')
-          .select()
-          .eq("id", user.id)
-          .maybeSingle();
-
-      if (res == null) {
         return left('User data not found');
       }
 
-      final userModel = UserModel.fromJson(res);
-
-      return right(userModel);
+      
+      return right(null);
     } on Exception catch (e) {
       return left(e.toString());
     }

@@ -1,26 +1,14 @@
-import 'package:e_learning_app/core/constants/app_colors.dart';
+import 'package:e_learning_app/core/routing/app_routes.dart';
 import 'package:e_learning_app/core/theme/text_styles.dart';
 import 'package:e_learning_app/core/widgets/custom_button.dart';
-import 'package:e_learning_app/core/widgets/cutom_text_form_field.dart';
+import 'package:e_learning_app/features/course_details/presentation/views/course_details.dart';
 import 'package:e_learning_app/features/home/presentation/views/home_cubit/home_cubit.dart';
 import 'package:e_learning_app/features/home/presentation/views/widgets/header_home_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<HomeCubit>().getCourses();
-    context.read<HomeCubit>().getUserDetails(); 
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +88,13 @@ class _HomePageState extends State<HomePage> {
                                   width: MediaQuery.sizeOf(context).width * .4,
                                   child: CustomButton(
                                     text: "Show Details",
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.pushNamed(
+                                        context,
+                                        AppRoutes.courseDetails,
+                                        arguments: courseItem,
+                                      );
+                                    },
                                   ),
                                 ),
                               ],

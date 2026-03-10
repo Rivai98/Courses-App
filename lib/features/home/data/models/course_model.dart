@@ -19,7 +19,7 @@ class CourseModel {
       title: json['title'],
       image: json['image'],
       desc: json['desc'],
-      price: json['price'],
+      price: json['price']?? 00.0,
     ); 
   }
 }

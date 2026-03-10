@@ -19,4 +19,38 @@ class TextStyles {
       color: Colors.black,
     );
   }
+
+  // ===== App Bar & Screen Titles =====
+  static const TextStyle screenTitle = TextStyle(
+    fontSize: 25,
+    fontWeight: FontWeight.bold,
+    color: Color(0xff153c62),
+  );
+
+  static const TextStyle pageTitle = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: AppColors.secondaryColor,
+  );
+
+  // ===== Section Headings =====
+  static const TextStyle sectionHeading = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.bold,
+    color: Color(0xff153c62),
+  );
+
+  // ===== Prices =====
+  static const TextStyle priceText = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    color: Colors.green,
+  );
+
+  // ===== Body Text =====
+  static const TextStyle bodyText = TextStyle(
+    fontSize: 16,
+    height: 1.5,
+    color: Colors.black87,
+  );
 }

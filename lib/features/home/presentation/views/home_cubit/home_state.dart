@@ -17,9 +17,6 @@ final class HomeError extends HomeState {
 }
 
 final class UserNameLoaded extends HomeState {
-  UserNameLoaded({
-    required this.user
-  });
-  final UserModel user; 
-  
+  UserNameLoaded({required this.user});
+  final UserModel user;
 }
