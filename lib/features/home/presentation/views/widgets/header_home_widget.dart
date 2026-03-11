@@ -28,7 +28,7 @@ class HeaderHomeWidget extends StatelessWidget {
           crossAxisAlignment: .start,
           children: [
             Text(
-              "Hi,",
+              "Hi,${Supabase.instance.client.auth.currentUser!.userMetadata?['display_name'] ?? "No Name"}",
               style: TextStyles.labelTextStyle(
                 context,
               ).copyWith(color: AppColors.secondaryColor),
